@@ -1,0 +1,86 @@
+/* Portfolio V9.5 — native responsive layout (no whole-page scaling).
+   At 1440px: the grid reproduces Figma's 524/261/262/262/131px columns.
+   At other widths: only columns change width; 12px/16px index typography,
+   24px/31px header and 28px rows remain in CSS px like the C2F reference.
+   The spring-driven project-name track and cursor previews remain intact. */
+:root{
+ --row-height:28px; --header-height:28px;
+ --col-name:36.38888889%; --col-category:18.125%; --col-medium:18.19444444%;
+ --col-context:18.19444444%; --col-year:9.09722223%;
+ --cursor-preview-width:320px; --cursor-preview-max-height:240px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000;color:#fff}
+html{scroll-behavior:auto}
+body{overflow-x:hidden}
+.home-viewport{position:relative;width:100%;background:#000}
+.home-sticky{position:sticky;top:0;left:0;width:100%;z-index:0}
+.home-canvas{position:relative;left:0;top:0;width:100%;min-height:1024px;
+ isolation:isolate;overflow:hidden;background:#000;color:#fff;
+ font:400 12px/16px 'Geist Mono','Courier New',monospace;text-transform:uppercase}
+/* Figma top: 4px black gutter then white bar with 35px high cells. */
+.top-header{position:absolute;top:4px;left:0;width:100%;height:35px;z-index:3;
+ background:#fff;color:#000;font:500 24px/31px 'Geist Mono','Courier New',monospace}
+.header-brand,.header-item{height:35px;padding:4px 8px;display:flex;align-items:center;
+ border:0;border-radius:0;background:transparent;color:#000;
+ text-decoration:none;white-space:nowrap;font:inherit}
+.header-brand{position:absolute;left:0;top:0;width:var(--col-name)}
+.header-nav{position:absolute;right:0;top:0;width:auto;height:35px;
+ display:flex;align-items:center;justify-content:flex-end;gap:20px}
+.header-item{position:relative;cursor:pointer}
+.header-about{cursor:pointer}
+.header-mail:hover,.header-mail:focus-visible,
+.header-instagram:hover,.header-instagram:focus-visible{color:#00ff15;background:#fff;outline:none}
+.header-about:hover,.header-about:focus-visible{color:#00ff15;background:#fff;outline:none}
+.archive{position:absolute;top:39px;left:0;z-index:2;display:grid;align-items:start;
+ grid-template-columns:var(--col-name) var(--col-category) var(--col-medium) var(--col-context) var(--col-year);
+ width:100%;min-height:985px;outline:none}
+.column{position:relative;width:100%;min-width:0;min-height:985px}
+/* The name track is translated independently, its INDEX sort header stays fixed. */
+.name-track{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform;
+ transform:translate3d(0,0,0);pointer-events:none}
+.name-track .cell{pointer-events:auto}
+.cell{position:absolute;left:0;width:100%;margin:0;border:0;border-radius:0;
+ padding:4px 8px;display:flex;align-items:flex-start;justify-content:flex-start;
+ font:inherit;line-height:16px;color:#fff;text-transform:uppercase;text-align:left;
+ text-decoration:none;background:transparent;white-space:normal;outline:0}
+.cell.is-header{height:28px;top:0;cursor:pointer;z-index:2}
+.column[data-field=name]>.is-header{color:#fff}
+.cell.row-name{cursor:pointer}
+.cell.selected{background:#fff;color:#00ff15}
+.cell:focus-visible,.archive:focus-visible{outline:none}
+.cell.is-header:focus-visible{background:#fff;color:#00ff15}
+.sort-arrow{display:inline-block;margin-left:7px;flex:none;font:inherit}
+@media (prefers-reduced-motion:reduce){.name-track{will-change:auto}}
+
+/* Floating preview is outside the responsive grid. Its dimensions
+   stay in viewport CSS pixels, like the Bauhaus Typography hover thumbnails.
+   This element never blocks links or the archive's pointer events. */
+.cursor-preview{
+ position:fixed;inset:0 auto auto 0;z-index:100;
+ display:block;opacity:0;visibility:hidden;pointer-events:none;
+ width:max-content;height:max-content;max-width:calc(100vw - 24px);
+ transition:opacity 100ms linear,visibility 100ms linear;
+ transform:translate3d(-999px,-999px,0);
+ will-change:transform;
+}
+.cursor-preview.is-visible{opacity:1;visibility:visible}
+.cursor-preview img{
+ display:block;width:auto;height:auto;
+ max-width:min(var(--cursor-preview-width),calc(100vw - 24px));
+ max-height:min(var(--cursor-preview-max-height),calc(100vh - 24px));
+ object-fit:contain;border:0;border-radius:0;box-shadow:none;
+}
+@media(hover:none),(pointer:coarse){.cursor-preview{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cursor-preview{transition:none;will-change:auto}}
+
+/* 9.5: V2HEADtext medium weight, no strokes, 4px top gutter unchanged. */
+
+/* V9.5: no viewport-wide transform. Keep type constant across laptop/monitor. */
+@media(max-width:900px){
+  .top-header{font-size:clamp(13px,2.4vw,24px)}
+  .header-nav{gap:clamp(4px,1vw,20px)}
+  .header-brand,.header-item{padding-left:4px;padding-right:4px}
+  .archive{grid-template-columns:34% 18% 18% 19% 11%}
+  .cell{padding-left:4px;padding-right:4px;font-size:clamp(9px,1.15vw,12px)}
+}
