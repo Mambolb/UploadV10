@@ -1,0 +1,50 @@
+/* V10.1 — page-local overrides, no changes to the V10.0 shared layout. */
+/* The Figma scan layer is 971 × 696, centred in a 1440 × 743 hero.
+   Scale that virtual frame like cover, but cap at the safe visible alpha bounds.
+   Only transparent padding may leave the hero; printed matter stays visible. */
+body[data-project='design-as-epistemic'] .project-intro .publication-reader {
+  background:#000; display:grid; place-items:center; container-type:size; isolation:isolate;
+}
+body[data-project='design-as-epistemic'] .publication-reader #publication-scan {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(max(67.4305556cqw,130.6864065cqh),100cqw,168cqh);
+  height:auto; max-width:none; object-fit:contain; pointer-events:none;
+}
+.publication-turn {
+  position:absolute; inset-block:0; width:50%; z-index:2;
+  background:transparent; border:0; border-radius:0; padding:0; color:#00ff15;
+  cursor:pointer; touch-action:manipulation; overflow:hidden;
+}
+.publication-prev {left:0} .publication-next {right:0}
+.publication-turn span {
+  position:absolute; left:var(--arrow-x,50%); top:var(--arrow-y,50%);
+  transform:translate(-50%,-50%); font:500 48px/62px 'Geist Mono',monospace;
+  color:#00ff15; pointer-events:none; opacity:0;
+}
+.publication-turn:focus-visible {outline:2px solid #00ff15;outline-offset:-2px}
+.publication-turn:focus-visible span {opacity:1}
+@media(hover:hover) and (pointer:fine) {
+ .publication-turn {cursor:none}
+ .publication-turn:hover span {opacity:1}
+}
+@media(hover:none), (pointer:coarse) {
+ .publication-turn span {opacity:1; font-size:32px;line-height:40px}
+ .publication-prev span {left:18%} .publication-next span {left:82%}
+}
+.publication-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);white-space:nowrap}
+/* The IRL gallery shares the normal-flow viewport intro; its internal 5-column
+   composition scales uniformly. No legacy absolute layout or global scale. */
+body[data-project='irl-glitch'] .project-artboard {position:relative;height:auto;min-height:0;overflow:visible}
+body[data-project='irl-glitch'] .header-name {font:500 24px/31px 'Geist Mono',monospace;width:auto;max-width:calc(100% - 55px)}
+body[data-project='irl-glitch'] .header-close {width:55px}
+body[data-project='irl-glitch'] .header-close-mark {left:auto;right:8px;width:auto}
+.irl-gallery-stage {position:relative;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden}
+.irl-gallery-fit {--u:0.5px;--cols:5;display:grid;grid-template-columns:repeat(var(--cols),calc(220 * var(--u)));gap:calc(40 * var(--u)) calc(20 * var(--u));align-items:start;align-content:start; width:max-content;max-width:none}
+.irl-gallery-fit .irl-photo {width:calc(220 * var(--u));min-width:0;gap:calc(4 * var(--u));font:400 calc(12 * var(--u))/calc(16 * var(--u)) 'Geist Mono',monospace}
+.irl-gallery-fit .irl-photo img {width:100%;height:auto;object-fit:contain}
+.irl-gallery-fit .irl-photo span {min-height:calc(29 * var(--u))}
+.irl-gallery-fit .irl-photo:first-child span {min-height:calc(16 * var(--u))}
+@media(max-width:699px) {
+ body[data-project='irl-glitch'] .project-wrap {--s35:27px;--s39:31px;--s48:32px;--s62:40px;--sn17:-9px}
+ body[data-project='irl-glitch'] .header-name {font:500 14px/20px 'Geist Mono',monospace}
+}
