@@ -1,0 +1,80 @@
+/* Portfolio V9.8 — centered, proportional project media.
+   Sticky header and title stay full-width. Fonts and IRL thumbnails stay CSS-sized. */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000;color:#fff}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{overflow-x:hidden}
+.project-wrap{position:relative;width:100%;background:#000;--s4:4px;--s8:8px;--s24:24px;--s31:31px;--s35:35px;--s39:39px;--s48:48px;--s62:62px;--s508:508px;--s524:524px;--sn17:-17px;}
+.project-artboard{position:absolute;left:0;top:0;width:100%;overflow:hidden;background:#000;font:400 12px/16px 'Geist Mono',monospace}
+.project-artboard>.background{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;z-index:0}
+.project-sticky-region{position:sticky;z-index:50;top:0;width:100%;height:var(--s39);padding-top:var(--s4);background:#000;pointer-events:none}
+.top-header{position:relative;width:100%;height:var(--s35);background:#fff;color:#000;pointer-events:auto;font-family:'Geist Mono',monospace;overflow:hidden}
+.header-name{position:absolute;left:0;top:0;width:var(--s524);height:100%;display:flex;align-items:center;padding:var(--s4) var(--s8);font:500 var(--s24)/var(--s31) 'Geist Mono',monospace;white-space:nowrap;text-transform:uppercase}
+.header-close{position:absolute;right:0;top:0;width:var(--s524);height:100%;background:#fff;color:#000;text-decoration:none;cursor:pointer}
+.header-close-mark{position:absolute;top:var(--sn17);left:var(--s8);width:var(--s508);height:var(--s62);display:block;font:600 var(--s48)/var(--s62) 'Geist Mono',monospace;text-align:right;text-transform:uppercase}
+.header-close:focus-visible{outline:2px solid #000;outline-offset:-2px}
+.work-title{position:absolute;left:0;top:782px;width:100%;height:37px;display:flex;align-items:center;padding:4px 8px;background:#fff;color:#000;z-index:2}
+.work-title h1{margin:0;padding:0;width:100%;font:500 24px/31px 'Geist Mono',monospace;text-transform:uppercase;white-space:nowrap}
+.description{position:absolute;left:8px;top:846px;width:min(646px, calc(100% - 16px));padding:4px 0;background:#000;color:#fff;z-index:2}
+.description p{margin:0;padding:0;width:100%;color:inherit;font:400 12px/16px 'Geist Mono',monospace;white-space:pre-line;overflow-wrap:break-word}
+.description a{color:inherit;text-decoration:none}
+.description a:hover,.description a:focus-visible{text-decoration:underline;text-underline-offset:2px}
+.project-hero-stage,.project-documents-stage{position:absolute;overflow:visible;background:#000;z-index:1}
+.project-hero-stage.has-authored-crop,.has-authored-crop .project-photo{overflow:hidden}
+.project-photo{position:absolute;margin:0;padding:0;overflow:visible;z-index:1;background:#000}
+.project-photo img,.project-photo video{width:100%;height:100%;display:block;object-fit:contain;object-position:center;border:0;max-width:none}
+.project-photo video{cursor:pointer}
+/* Design hero has the book image centered on a neutral grey field in Figma. */
+body[data-project='design-as-epistemic'] .project-photo.is-hero{background:#d7d8d5}
+/* IRL — Figma PhotoLayout: x=130, top=65, 5 columns × 220px and 20px gap. */
+.irl-gallery{position:absolute;left:50%;transform:translateX(-50%);top:65px;
+ width:min(1180px, calc(100% - 24px));display:flex;flex-wrap:wrap;gap:40px 20px;
+ align-items:flex-start;align-content:flex-start;padding:0;z-index:1}
+.irl-photo{flex:0 0 220px;width:220px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#fff;text-align:left;font:400 12px/16px 'Geist Mono',monospace;cursor:pointer}
+.irl-photo img{width:220px;display:block;object-fit:cover;max-width:none}
+.irl-photo span{display:block;min-height:29px;width:100%;padding:0;text-transform:uppercase}
+.irl-photo:first-child span{min-height:16px}
+.irl-photo:hover,.irl-photo:focus-visible,.irl-photo.is-selected{background:#fff;color:#000;outline:none}
+.irl-photo:hover span,.irl-photo:focus-visible span,.irl-photo.is-selected span{background:#fff;color:#000}
+/* Five fixed-width images at >=1180px. At narrower widths wrap naturally. */
+@media(max-width:1100px){
+ .irl-gallery{width:min(940px, calc(100% - 24px))}
+ .header-name{font-size:clamp(13px,2.4vw,24px);max-width:calc(100% - 55px)}
+ .header-close{width:60px}
+ .header-close-mark{left:auto;right:8px;width:auto}
+ .work-title{height:auto;min-height:37px;padding:2px 8px}
+ .work-title h1{font-size:clamp(15px,2.3vw,24px);white-space:normal;line-height:1.1}
+}
+@media(max-width:700px){.irl-gallery{width:min(460px, calc(100% - 24px))}}
+@media(max-width:460px){.irl-gallery{width:min(220px, calc(100% - 24px))}}
+
+
+
+/* V10.0 — independent viewport hero, normal-flow documentation. */
+body:not([data-project='irl-glitch']) .project-artboard{position:relative;height:auto;min-height:0;overflow:visible}
+body:not([data-project='irl-glitch']) .header-name{font:500 24px/31px 'Geist Mono',monospace;width:auto;max-width:calc(100% - 55px)}
+body:not([data-project='irl-glitch']) .header-close{width:55px}
+body:not([data-project='irl-glitch']) .header-close-mark{left:auto;right:8px;width:auto}
+.project-intro{height:calc(100vh - var(--s39));height:calc(100dvh - var(--s39));min-height:38px;display:grid;grid-template-rows:minmax(1px,1fr) auto;background:#000}
+.project-intro .project-photo{position:relative;inset:auto;width:100%;height:100%;min-height:0;overflow:hidden}
+.project-intro .project-photo img,.project-intro .project-photo video{width:100%;height:100%;object-fit:cover;object-position:var(--hero-position,center)}
+/* Preserve Shahed's archived overscan and anchor: 1742px at x=-278 on 1440px. */
+body[data-project='shahed'] .project-intro .is-hero img{position:absolute;width:120.972222%;max-width:none;left:-19.305556%;object-position:center 30.13%}
+.project-intro .work-title{position:relative;inset:auto;width:100%;min-height:37px;height:auto;padding:3px 8px;display:flex;align-items:center}
+.project-intro .work-title h1{font:500 24px/31px 'Geist Mono',monospace;white-space:normal;overflow-wrap:anywhere}
+.project-content{display:flow-root;padding-bottom:32px}
+.project-content.has-documentation{padding-bottom:0}
+.project-content .description{position:relative;inset:auto;width:min(646px,calc(100% - 16px));margin:27px 8px 0;padding:4px 0}
+.project-content .description p{font:400 12px/16px 'Geist Mono',monospace}
+.project-documentation{margin-top:40px;display:flex;flex-direction:column;gap:0}
+.project-documentation .project-photo{position:relative;inset:auto;width:100%;height:auto;margin:0;overflow:visible}
+.project-documentation .project-photo img,.project-documentation .project-photo video{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:699px){
+ body:not([data-project='irl-glitch']) .project-wrap{--s35:27px;--s39:31px;--s48:32px;--s62:40px;--sn17:-9px}
+ body:not([data-project='irl-glitch']) .header-name{font:500 14px/20px 'Geist Mono',monospace}
+ .project-intro .work-title{min-height:30px;padding:4px 8px}
+ .project-intro .work-title h1{font:500 14px/17px 'Geist Mono',monospace}
+ .project-content .description{margin-top:14px}
+}
