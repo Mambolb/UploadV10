@@ -1,0 +1,8 @@
+Portfolio V10.3 — IRL Glitch interactive gallery
+Base: V10.2 Recovery. Replace the ENTIRE projects directory with the projects directory in this archive. Keep assets and all root files, including home.css, home.js and index.html, unchanged. No terminal or merging is required.
+
+Changed: projects/irl-glitch.html. Added irl-v103.css and irl-v103.js. The other 11 existing project files are byte-identical to V10.2 Recovery. All 8 project HTML pages and shared CSS/JS are included. Original images are referenced in the existing assets directory; no new assets required.
+
+Figma V4: green #00FF15 plus/minus, 48px Geist Mono; white highlight on hover; click to enlarge, click enlarged area or Escape to return. Existing 5-column desktop adaptive layout is preserved. Enlarged image is centered and fits within the hero (674/743 of hero height), preserving the original image aspect ratio. Figma's differing 9px and 130px gallery padding are reconciled by retaining the existing centered gallery, and its duplicate A0007 caption is preserved. On touch, tap works without a hover cursor; small screens retain the existing two-column mode. Header and title bar remain unchanged.
+
+QA: 7 viewport sizes (1440x819, 1440x900, 1920x1080, 2560x1080, 1280x800, 1440x310, 390x844). All 10 images loaded and opened, no horizontal overflow, gallery stays within hero, title ends at viewport bottom, click-to-close, Escape, keyboard focus return, sticky header tested. Source files tested with full-size original images embedded in an autonomous Chromium document (local navigation blocked by environment, external Geist Mono not loaded). Published GitHub Pages and actual Figma prototype not tested. Static local references checked against V10.2 Recovery and V10.1 asset archives.
