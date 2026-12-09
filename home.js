@@ -1,16 +1,9 @@
-/* Portfolio V9 — C2F-inspired name-track scroll + Bauhaus Typography-style cursor preview.
-   This is an original approximation, not a copy of C2F's private JS.
-   Category/medium/context/year columns remain stationary in a sticky stage.
-   Name values shift with native scroll and spring inertia. No scroll hijack.
-   Key parameters: SCROLL_DISTANCE (CSS-px), NAME_TRAVEL (Figma-px),
-   SPRING_STIFFNESS, SPRING_DAMPING. */
+/* V10.2 — aligned index rows, native scroll only when content exceeds viewport. */
 (() => {
 'use strict';
 const projects=window.SITE_PROJECTS.slice();
 const archive=document.querySelector('#archive');
 const canvas=document.querySelector('#home-canvas');
-const viewport=document.querySelector('#home-viewport');
-const stage=document.querySelector('#home-sticky');
 const preview=document.querySelector('#cursor-preview');
 const previewImg=document.querySelector('#cursor-preview-image');
 const fields=['name','category','medium','context','year'];
@@ -18,18 +11,12 @@ const labels={name:'INDEX',category:'CATEGORY',medium:'MEDIUM',context:'CONTEXT'
 const css=getComputedStyle(canvas);
 const ROW=parseFloat(css.getPropertyValue('--row-height'))||28;
 const HEADER=parseFloat(css.getPropertyValue('--header-height'))||28;
-const BASE_HEIGHT=1024;
 const PREVIEW_LERP=0.33; // Change to 1 for instant pointer tracking
 const PREVIEW_GAP_X=22;
 const PREVIEW_GAP_Y=16;
-const SCROLL_DISTANCE=640;       // How much native scrolling is available after first viewport
-const NAME_TRAVEL=224;           // Max downward movement of project-name track (in Figma pixels)
-const SPRING_STIFFNESS=0.052;    // Higher = responds more quickly
-const SPRING_DAMPING=0.76;       // Lower = settles sooner
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)');
 let ordered=projects.slice();
 let sortKey='year',ascending=false,activeId=null,activeRow=-1;
-let track=null,trackPos=0,trackVelocity=0,targetPos=0,raf=0;
 let previewId=null,previewActive=false,previewX=0,previewY=0;
 let pointerX=0,pointerY=0,targetX=0,targetY=0,previewRAF=0;
 function previewPosition(){
@@ -125,7 +112,7 @@ function render(){
       node.href=p.href||'#';node.dataset.projectId=p.id;node.dataset.index=String(i);
       node.setAttribute('aria-label',p.name+' — open project');holder.append(node);
     }
-    track=holder;col.append(holder);
+    col.append(holder);
   }else{
    for(const g of groupRuns(field)){
     const node=make('div','cell merged',g.value);positionCell(node,g.start,g.end);col.append(node);
@@ -133,9 +120,8 @@ function render(){
   }return col;
  });
  archive.replaceChildren(...columns);
- archive.style.minHeight=Math.max(985,HEADER+ROW*ordered.length)+'px';
- canvas.style.minHeight=Math.max(BASE_HEIGHT,39+HEADER+ROW*ordered.length)+'px';
- setTrack(trackPos);resize();paint();
+ canvas.style.setProperty('--archive-height', (HEADER+ROW*ordered.length)+'px');
+ paint();
 }
 function paint(){
  for(const n of archive.querySelectorAll('.selected'))n.classList.remove('selected');
@@ -196,33 +182,8 @@ archive.addEventListener('keydown',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){clear();if(document.activeElement===archive)archive.blur();}});
 window.addEventListener('blur',clear);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
-function setTrack(v){if(track)track.style.transform='translate3d(0,'+v.toFixed(3)+'px,0)';}
-function animate(){
- raf=0;
- const accel=(targetPos-trackPos)*SPRING_STIFFNESS;
- trackVelocity=(trackVelocity+accel)*SPRING_DAMPING;
- trackPos+=trackVelocity;
- if(Math.abs(targetPos-trackPos)<.02&&Math.abs(trackVelocity)<.02){trackPos=targetPos;trackVelocity=0;setTrack(trackPos);return;}
- setTrack(trackPos);raf=requestAnimationFrame(animate);
-}
-function updateScroll(){
- // Current stage starts at document top. Clamp its total progress to its scroll travel.
- const top=viewport.getBoundingClientRect().top+window.scrollY;
- const progress=Math.min(1,Math.max(0,(window.scrollY-top)/SCROLL_DISTANCE));
- targetPos=NAME_TRAVEL*progress;
- if(REDUCED.matches){trackPos=targetPos;trackVelocity=0;setTrack(trackPos);return;}
- if(!raf)raf=requestAnimationFrame(animate);
-}
-function resize(){
- const contentHeight=Math.max(BASE_HEIGHT,39+HEADER+ROW*ordered.length,window.innerHeight);
- canvas.style.minHeight=contentHeight+'px';
- stage.style.height=contentHeight+'px';
- viewport.style.height=(contentHeight+SCROLL_DISTANCE)+'px';
- updateScroll();
-}
-addEventListener('scroll',()=>{clear();updateScroll();},{passive:true});
-addEventListener('resize',()=>{resize();if(previewActive)previewPosition();},{passive:true});
-REDUCED.addEventListener?.('change',updateScroll);
+addEventListener('scroll',clear,{passive:true});
+addEventListener('resize',()=>{if(previewActive)previewPosition();},{passive:true});
 // Preload lightweight artwork thumbnails to eliminate first-hover flicker.
 const warmPreview=()=>{
  for(const p of projects){if(!p.preview)continue;const image=new Image();image.decoding='async';image.src=p.preview;}
