@@ -1,0 +1,5 @@
+Portfolio V10.4 — IRL Glitch layout correction
+Install: replace the complete projects folder in UploadV10. Keep assets and root files unchanged.
+Changes: only irl-glitch.html, irl-v104-layout.css, irl-v104-layout.js.
+Desktop: six columns, 6+4 photos, left aligned. Figma base 220px tiles, 20px column gap, 40px row gap, 9px side inset, 26px top inset after header. Scale constrained by hero width and height. Mobile <700px: previous two-column centered layout unchanged. Images retain intrinsic aspect ratio (third image 4:3 instead of exported 220x169). Header/title/zoom/hover/labels unchanged. Title follows viewport bottom, as previously agreed, not absolute Figma y=782 at every height.
+QA: Chromium standalone HTML with original decoded local image bytes and fallback monospace font. 1440x819, 1440x900, 1920x1080, 2560x1080, 1280x800, 800x600, 390x844. All ten zoom/escape interactions, click-to-close, no JS errors, gallery containment, title alignment and local HTML dependencies checked. Actual GitHub deployment and Google Fonts not checked. Other project files byte-identical to V10.3.

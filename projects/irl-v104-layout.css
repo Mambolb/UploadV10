@@ -1,0 +1,13 @@
+/* V10.4 — IRL Glitch V4: six columns, left aligned; zoom unchanged. */
+body[data-project='irl-glitch'] .irl-gallery-stage {
+  place-items:start;
+}
+body[data-project='irl-glitch'] .irl-gallery-fit {
+  margin-left:calc(9 * var(--u));
+  margin-top:calc(26 * var(--u));
+}
+/* Retain the existing two-column mobile mode and its centered placement. */
+@media(max-width:699px) {
+  body[data-project='irl-glitch'] .irl-gallery-stage { place-items:center; }
+  body[data-project='irl-glitch'] .irl-gallery-fit { margin:0; }
+}
