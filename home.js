@@ -192,3 +192,18 @@ if('requestIdleCallback' in window)requestIdleCallback(warmPreview,{timeout:2500
 else addEventListener('load',warmPreview,{once:true});
 render();
 })();
+
+// Keep project returns and browser history on the index.
+(()=>{
+ const intro=document.querySelector('#intro');
+ const about=document.querySelector('.header-about');
+ const projectsURL=new URL('projects/',location.href);
+ about.addEventListener('click',()=>intro.showModal());
+ intro.querySelector('button').addEventListener('click',()=>intro.close());
+ intro.addEventListener('close',()=>{
+   history.replaceState({...history.state,entered:true},'');
+ });
+ if(!history.state?.entered && !document.referrer.startsWith(projectsURL.href)){
+   intro.showModal();
+ }
+})();

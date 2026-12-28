@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=10.2">
+<link rel="stylesheet" href="home.css?v=10.5">
 </head>
 <body>
 <div id="home-viewport" class="home-viewport">
@@ -17,7 +17,7 @@
    <header class="top-header" aria-label="Portfolio navigation">
     <div class="header-brand">OLEKSANDR(SASHA) BICHUK</div>
     <nav class="header-nav" aria-label="Main navigation">
-     <span class="header-item header-about" tabindex="0">ABOUT</span>
+     <button type="button" class="header-item header-about">ABOUT</button>
      <span class="header-item header-mail" tabindex="0">MAIL</span>
      <a class="header-item header-instagram" href="https://www.instagram.com/sasha.bichuk/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
     </nav>
@@ -26,8 +26,14 @@
   </main>
  </div>
 </div>
+<dialog id="intro" aria-label="About Oleksandr Bichuk">
+ <button type="button" class="intro-enter" aria-label="Open portfolio" aria-describedby="intro-copy">
+  <span class="intro-header"><span>OLEKSANDR BICHUK</span><span>ABOUT</span><span>CONTACT</span></span>
+  <span id="intro-copy">Hi,I am a designer based in Berlin with a focus on multimedia and interactive design.<br>Right now I am working freelance and studying Information design in University of Arts Berlin.<br><br>Click to check my portfolio.</span>
+ </button>
+</dialog>
 <div id="cursor-preview" class="cursor-preview" aria-hidden="true"><img id="cursor-preview-image" src="" alt=""></div>
 <script src="projects-data.js?v=9.5"></script>
-<script src="home.js?v=10.2"></script>
+<script src="home.js?v=10.5"></script>
 </body>
 </html>

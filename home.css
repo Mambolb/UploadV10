@@ -83,3 +83,33 @@ body{overflow-x:hidden}
   .archive{grid-template-columns:34% 18% 18% 19% 11%}
   .cell{padding-left:4px;padding-right:4px;font-size:clamp(9px,1.15vw,12px)}
 }
+
+/* V10.5 — opening About frame */
+html:has(#intro[open]){overflow:hidden}
+#intro{
+ position:fixed;inset:0;margin:0;padding:0;border:0;
+ width:100%;height:100%;max-width:none;max-height:none;
+ background:transparent;color:#000;
+}
+#intro::backdrop{background:transparent}
+.intro-enter{
+ display:flex;flex-direction:column;width:100%;min-height:100%;
+ padding:4px 0 0;border:0;background:transparent;color:inherit;text-align:left;
+ font:500 24px/31px 'Geist Mono',monospace;cursor:pointer;
+}
+.intro-enter:focus{outline:none}
+.intro-header{
+ display:grid;grid-template-columns:8fr 2fr 1fr;width:100%;
+ background:white;white-space:nowrap;
+}
+.intro-header span{padding:2px 8px}
+.intro-header span:nth-child(2){color:#00ff15}
+#intro-copy{flex:1;width:100%;padding:4px 8px;background:rgba(255,255,255,.945);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+@media(max-width:1100px){
+ .intro-header{grid-template-columns:1fr auto auto;gap:4vw}
+ .intro-enter{font-size:clamp(14px,2.2vw,24px);line-height:1.3}
+}
+@media(max-width:420px){
+ .intro-header{gap:1vw;font-size:clamp(10px,3.55vw,14px)}
+ .intro-header span{padding:4px}
+}
