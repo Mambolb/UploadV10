@@ -78,3 +78,13 @@ body[data-project='shahed'] .project-intro .is-hero img{position:absolute;width:
  .project-intro .work-title h1{font:500 14px/17px 'Geist Mono',monospace}
  .project-content .description{margin-top:14px}
 }
+
+/* Enzyklopädie: preserve the recorded interface within the 1440 × 743 hero. */
+body[data-project='enzyklopaedie'] .project-intro .is-hero video {
+  position:absolute;
+  left:calc(100% * 90 / 1440);
+  top:calc(100% * 29 / 743);
+  width:calc(100% * 1219 / 1440);
+  height:calc(100% * 686 / 743);
+  object-fit:contain;
+}
