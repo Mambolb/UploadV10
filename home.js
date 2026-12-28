@@ -9,7 +9,7 @@ const previewImg=document.querySelector('#cursor-preview-image');
 const fields=['name','category','medium','context','year'];
 const labels={name:'INDEX',category:'CATEGORY',medium:'MEDIUM',context:'CONTEXT',year:'YEAR'};
 const css=getComputedStyle(canvas);
-const ROW=parseFloat(css.getPropertyValue('--row-height'))||28;
+let ROW=parseFloat(css.getPropertyValue('--row-height'))||28;
 const HEADER=parseFloat(css.getPropertyValue('--header-height'))||28;
 const PREVIEW_LERP=0.33; // Change to 1 for instant pointer tracking
 const PREVIEW_GAP_X=22;
@@ -183,6 +183,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){clear();if(document
 window.addEventListener('blur',clear);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
 addEventListener('scroll',clear,{passive:true});
+matchMedia('(max-width:720px)').addEventListener('change',()=>{
+ clear();
+ ROW=parseFloat(css.getPropertyValue('--row-height'));
+ render();
+});
 addEventListener('resize',()=>{if(previewActive)previewPosition();},{passive:true});
 // Preload lightweight artwork thumbnails to eliminate first-hover flicker.
 const warmPreview=()=>{

@@ -25,7 +25,7 @@ body{overflow-x:hidden}
 .header-brand,.header-item{height:35px;padding:4px 8px;display:flex;align-items:center;
  border:0;border-radius:0;background:transparent;color:#000;
  text-decoration:none;white-space:nowrap;font:inherit}
-.top-header{display:grid;grid-template-columns:8fr 3fr}
+.top-header{display:grid;grid-template-columns:1047fr 393fr}
 .header-brand,.header-item{cursor:pointer;justify-self:start}
 .header-nav{display:grid;grid-template-columns:2fr 1fr}
 .archive{position:absolute;top:39px;left:0;z-index:2;display:grid;align-items:start;
@@ -39,8 +39,8 @@ body{overflow-x:hidden}
  padding:4px 8px;display:flex;align-items:flex-start;justify-content:flex-start;
  font:inherit;line-height:16px;color:#fff;text-transform:uppercase;text-align:left;
  text-decoration:none;background:transparent;white-space:normal;outline:0}
-.cell.is-header{height:28px;top:0;cursor:pointer;z-index:2}
-.column[data-field=name]>.is-header{color:#fff}
+.cell.is-header{height:28px;top:0;cursor:pointer;z-index:2;border-bottom:1px solid #f8f8f8}
+@media(min-width:721px){.column[data-field=name]>.cell,.row-name{align-items:center}}
 .cell.row-name{cursor:pointer}
 .cell.selected{background:#fff;color:#00ff15}
 .cell:focus-visible,.archive:focus-visible{outline:none}
@@ -85,17 +85,20 @@ body{overflow-x:hidden}
 html:has(.info-panel:not([hidden])){overflow:hidden}
 .info-panel{
  position:fixed;inset:39px 0 0;z-index:4;width:100%;height:calc(100% - 39px);
- padding:4px 8px;border:0;overflow:auto;text-align:left;
- background:rgba(255,255,255,.945);color:#000;
- -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+ padding:4px 22px 4px 8px;border:0;overflow:auto;text-align:left;
+ background:rgba(255,255,255,.95);color:#000;
+
  font:500 24px/31px 'Geist Mono',monospace;cursor:pointer;
 }
-#intro:not([hidden]){display:block;align-content:start}
+.archive[inert]{filter:blur(2.15px)}
+/* Give the text its own flex item so native button centering cannot move it. */
+#intro:not([hidden]){display:flex;align-items:flex-start;justify-content:flex-start}
+#intro span{display:block;min-width:0}
 #contact{background:rgba(255,255,255,.92)}
 #contact a{display:block;width:fit-content;color:inherit;text-decoration:none}
 #contact a[aria-disabled]{cursor:default}
 @media(hover:hover){
- .header-item:hover,.header-brand:hover,#contact a:hover{color:#00ff15}
+ .header-item:hover,#contact a:hover{color:#00ff15}
 }
 @media(max-width:1100px){
  .info-panel{font-size:clamp(14px,2.2vw,24px);line-height:1.3}
@@ -104,3 +107,12 @@ html:has(.info-panel:not([hidden])){overflow:hidden}
  .top-header{font-size:clamp(10px,3.55vw,14px)}
  .header-nav{gap:1vw}
 }
+
+@media(max-width:720px){
+ :root{--row-height:44px}
+ .archive{grid-template-columns:33% 18% 19% 15% 15%}
+ .cell{line-height:12px;overflow-wrap:anywhere}
+ .sort-arrow{margin-left:2px}
+}
+
+.top-header button:focus-visible,#contact a:focus-visible{outline:1px solid currentColor;outline-offset:-1px}
