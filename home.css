@@ -25,14 +25,9 @@ body{overflow-x:hidden}
 .header-brand,.header-item{height:35px;padding:4px 8px;display:flex;align-items:center;
  border:0;border-radius:0;background:transparent;color:#000;
  text-decoration:none;white-space:nowrap;font:inherit}
-.header-brand{position:absolute;left:0;top:0;width:var(--col-name)}
-.header-nav{position:absolute;right:0;top:0;width:auto;height:35px;
- display:flex;align-items:center;justify-content:flex-end;gap:20px}
-.header-item{position:relative;cursor:pointer}
-.header-about{cursor:pointer}
-.header-mail:hover,.header-mail:focus-visible,
-.header-instagram:hover,.header-instagram:focus-visible{color:#00ff15;background:#fff;outline:none}
-.header-about:hover,.header-about:focus-visible{color:#00ff15;background:#fff;outline:none}
+.top-header{display:grid;grid-template-columns:8fr 3fr}
+.header-brand,.header-item{cursor:pointer;justify-self:start}
+.header-nav{display:grid;grid-template-columns:2fr 1fr}
 .archive{position:absolute;top:39px;left:0;z-index:2;display:grid;align-items:start;
  grid-template-columns:var(--col-name) var(--col-category) var(--col-medium) var(--col-context) var(--col-year);
  width:100%;min-height:var(--archive-height,252px);outline:none}
@@ -78,38 +73,34 @@ body{overflow-x:hidden}
 /* V9.5: no viewport-wide transform. Keep type constant across laptop/monitor. */
 @media(max-width:900px){
   .top-header{font-size:clamp(13px,2.4vw,24px)}
-  .header-nav{gap:clamp(4px,1vw,20px)}
+  .top-header{grid-template-columns:1fr auto}
+  .header-nav{grid-template-columns:auto auto;gap:4vw}
   .header-brand,.header-item{padding-left:4px;padding-right:4px}
   .archive{grid-template-columns:34% 18% 18% 19% 11%}
   .cell{padding-left:4px;padding-right:4px;font-size:clamp(9px,1.15vw,12px)}
 }
 
-/* V10.5 — opening About frame */
-html:has(#intro[open]){overflow:hidden}
-#intro{
- position:fixed;inset:0;margin:0;padding:0;border:0;
- width:100%;height:100%;max-width:none;max-height:none;
- background:transparent;color:#000;
-}
-#intro::backdrop{background:transparent}
-.intro-enter{
- display:flex;flex-direction:column;width:100%;min-height:100%;
- padding:4px 0 0;border:0;background:transparent;color:inherit;text-align:left;
+
+/* Shared navigation remains above both panels. */
+html:has(.info-panel:not([hidden])){overflow:hidden}
+.info-panel{
+ position:fixed;inset:39px 0 0;z-index:4;width:100%;height:calc(100% - 39px);
+ padding:4px 8px;border:0;overflow:auto;text-align:left;
+ background:rgba(255,255,255,.945);color:#000;
+ -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
  font:500 24px/31px 'Geist Mono',monospace;cursor:pointer;
 }
-.intro-enter:focus{outline:none}
-.intro-header{
- display:grid;grid-template-columns:8fr 2fr 1fr;width:100%;
- background:white;white-space:nowrap;
+#intro:not([hidden]){display:block;align-content:start}
+#contact{background:rgba(255,255,255,.92)}
+#contact a{display:block;width:fit-content;color:inherit;text-decoration:none}
+#contact a[aria-disabled]{cursor:default}
+@media(hover:hover){
+ .header-item:hover,.header-brand:hover,#contact a:hover{color:#00ff15}
 }
-.intro-header span{padding:2px 8px}
-.intro-header span:nth-child(2){color:#00ff15}
-#intro-copy{flex:1;width:100%;padding:4px 8px;background:rgba(255,255,255,.945);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 @media(max-width:1100px){
- .intro-header{grid-template-columns:1fr auto auto;gap:4vw}
- .intro-enter{font-size:clamp(14px,2.2vw,24px);line-height:1.3}
+ .info-panel{font-size:clamp(14px,2.2vw,24px);line-height:1.3}
 }
 @media(max-width:420px){
- .intro-header{gap:1vw;font-size:clamp(10px,3.55vw,14px)}
- .intro-header span{padding:4px}
+ .top-header{font-size:clamp(10px,3.55vw,14px)}
+ .header-nav{gap:1vw}
 }

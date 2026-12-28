@@ -193,17 +193,27 @@ else addEventListener('load',warmPreview,{once:true});
 render();
 })();
 
-// Keep project returns and browser history on the index.
+// One header controls both panels without rebuilding the archive.
 (()=>{
- const intro=document.querySelector('#intro');
- const about=document.querySelector('.header-about');
- const projectsURL=new URL('projects/',location.href);
- about.addEventListener('click',()=>intro.showModal());
- intro.querySelector('button').addEventListener('click',()=>intro.close());
- intro.addEventListener('close',()=>{
-   history.replaceState({...history.state,entered:true},'');
- });
- if(!history.state?.entered && !document.referrer.startsWith(projectsURL.href)){
-   intro.showModal();
+ const archive=document.querySelector('#archive');
+ const panels=['intro','contact'].map(id=>document.getElementById(id));
+ function show(panel){
+   for(const item of panels){
+     item.hidden=item!==panel;
+     document.querySelector('[aria-controls="'+item.id+'"]').setAttribute('aria-expanded',String(!item.hidden));
+   }
+   archive.inert=Boolean(panel);
+   if(!panel)history.replaceState({...history.state,entered:true},'');
  }
+ for(const panel of panels){
+   const trigger=document.querySelector('[aria-controls="'+panel.id+'"]');
+   trigger.addEventListener('click',()=>show(panel.hidden?panel:null));
+   panel.addEventListener('click',e=>{if(!e.target.closest('a'))show(null)});
+ }
+ document.querySelector('.header-brand').addEventListener('click',()=>show(null));
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape' && archive.inert)show(null);
+ });
+ const returning=document.referrer.startsWith(new URL('projects/',location.href).href);
+ show(returning || history.state?.entered ? null : panels[0]);
 })();

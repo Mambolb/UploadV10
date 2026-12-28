@@ -8,32 +8,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=10.5">
+<link rel="stylesheet" href="home.css?v=10.6">
 </head>
 <body>
 <div id="home-viewport" class="home-viewport">
  <div id="home-sticky" class="home-sticky">
   <main id="home-canvas" class="home-canvas" aria-label="Projects index">
    <header class="top-header" aria-label="Portfolio navigation">
-    <div class="header-brand">OLEKSANDR(SASHA) BICHUK</div>
+    <button class="header-brand" type="button" aria-label="Oleksandr Bichuk — portfolio">OLEKSANDR BICHUK</button>
     <nav class="header-nav" aria-label="Main navigation">
-     <button type="button" class="header-item header-about">ABOUT</button>
-     <span class="header-item header-mail" tabindex="0">MAIL</span>
-     <a class="header-item header-instagram" href="https://www.instagram.com/sasha.bichuk/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+     <button type="button" class="header-item header-about" aria-controls="intro">ABOUT</button>
+     <button type="button" class="header-item header-contact" aria-controls="contact">CONTACT</button>
     </nav>
    </header>
    <section id="archive" class="archive" aria-label="Projects. Hover to highlight related cells and see project previews near the pointer; click column headings to sort, or click a project to open it." tabindex="0"></section>
   </main>
  </div>
 </div>
-<dialog id="intro" aria-label="About Oleksandr Bichuk">
- <button type="button" class="intro-enter" aria-label="Open portfolio" aria-describedby="intro-copy">
-  <span class="intro-header"><span>OLEKSANDR BICHUK</span><span>ABOUT</span><span>CONTACT</span></span>
-  <span id="intro-copy">Hi,I am a designer based in Berlin with a focus on multimedia and interactive design.<br>Right now I am working freelance and studying Information design in University of Arts Berlin.<br><br>Click to check my portfolio.</span>
- </button>
-</dialog>
+<button id="intro" class="info-panel" type="button" hidden>Hi,I am a designer based in Berlin with a focus on multimedia and interactive design.<br>Right now I am working freelance and studying Information design in University of Arts Berlin.<br><br>Click to check my portfolio.</button>
+<section id="contact" class="info-panel" aria-label="Contact" hidden>
+ <a href="https://www.instagram.com/sasha.bichuk/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+ <a href="mailto:bichuk.oleksandr@gmail.com">MAIL</a>
+ <a aria-disabled="true">LINKEDIN</a>
+</section>
 <div id="cursor-preview" class="cursor-preview" aria-hidden="true"><img id="cursor-preview-image" src="" alt=""></div>
 <script src="projects-data.js?v=9.5"></script>
-<script src="home.js?v=10.5"></script>
+<script src="home.js?v=10.6"></script>
 </body>
 </html>
