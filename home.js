@@ -10,7 +10,7 @@ const fields=['name','category','medium','context','year'];
 const labels={name:'INDEX',category:'CATEGORY',medium:'MEDIUM',context:'CONTEXT',year:'YEAR'};
 const css=getComputedStyle(canvas);
 let ROW=parseFloat(css.getPropertyValue('--row-height'))||28;
-const HEADER=parseFloat(css.getPropertyValue('--header-height'))||28;
+let HEADER=parseFloat(css.getPropertyValue('--header-height'))||28;
 const PREVIEW_LERP=0.33; // Change to 1 for instant pointer tracking
 const PREVIEW_GAP_X=22;
 const PREVIEW_GAP_Y=16;
@@ -93,6 +93,22 @@ function groupRuns(field){const runs=[];
  }return runs;}
 function positionCell(node,from,to){node.style.top=(HEADER+from*ROW)+'px';
  node.style.height=((to-from+1)*ROW)+'px';node.dataset.start=from;node.dataset.end=to;}
+// Optional line breaks preserve the original strings for sorting and links.
+const compactLabels=new Map([
+ ['IRL_GlitchCreation','IRL_Glitch|Creation'],
+ ['WhoAmIWhenIWakeUp','WhoAmI|WhenI|WakeUp'],
+ ['Publication','Publi|cation'],['Installation','Instal|lation'],
+ ['Interactive','Inter|active'],['Independent','Inde|pendent'],
+ ['Documentary','Docu|mentary'],['Generative','Gener|ative']
+]);
+function wrapLabel(node,label){
+ if(ROW<=28 || !compactLabels.has(label))return;
+ const [first,...rest]=compactLabels.get(label).split('|');
+ const span=document.createElement('span');
+ span.append(first);
+ for(const part of rest)span.append(document.createElement('wbr'),part);
+ node.replaceChildren(span);
+}
 function render(){
  const columns=fields.map(field=>{
   const col=make('div','column');col.dataset.field=field;
@@ -108,14 +124,14 @@ function render(){
   if(field==='name'){
     const holder=make('div','name-track');
     for(const [i,p] of ordered.entries()){
-      const node=make('a','cell row-name',p.name);positionCell(node,i,i);
+      const node=make('a','cell row-name',p.name);wrapLabel(node,p.name);positionCell(node,i,i);
       node.href=p.href||'#';node.dataset.projectId=p.id;node.dataset.index=String(i);
       node.setAttribute('aria-label',p.name+' — open project');holder.append(node);
     }
     col.append(holder);
   }else{
    for(const g of groupRuns(field)){
-    const node=make('div','cell merged',g.value);positionCell(node,g.start,g.end);col.append(node);
+    const node=make('div','cell merged',g.value);wrapLabel(node,g.value);positionCell(node,g.start,g.end);col.append(node);
    }
   }return col;
  });
@@ -183,11 +199,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){clear();if(document
 window.addEventListener('blur',clear);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
 addEventListener('scroll',clear,{passive:true});
-matchMedia('(max-width:720px)').addEventListener('change',()=>{
+function syncArchiveSize(){
+ const row=parseFloat(css.getPropertyValue('--row-height'));
+ const header=parseFloat(css.getPropertyValue('--header-height'));
+ if(row===ROW && header===HEADER)return;
  clear();
- ROW=parseFloat(css.getPropertyValue('--row-height'));
+ ROW=row;
+ HEADER=header;
  render();
-});
+}
+addEventListener('resize',syncArchiveSize,{passive:true});
 addEventListener('resize',()=>{if(previewActive)previewPosition();},{passive:true});
 // Preload lightweight artwork thumbnails to eliminate first-hover flicker.
 const warmPreview=()=>{

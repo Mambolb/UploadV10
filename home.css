@@ -102,16 +102,40 @@ html:has(.info-panel:not([hidden])){overflow:hidden}
 @media(max-width:1100px){
  .info-panel{font-size:clamp(14px,2.2vw,24px);line-height:1.3}
 }
-@media(max-width:420px){
- .top-header{font-size:clamp(10px,3.55vw,14px)}
- .header-nav{gap:1vw}
-}
-
-@media(max-width:720px){
- :root{--row-height:44px}
- .archive{grid-template-columns:33% 18% 19% 15% 15%}
- .cell{line-height:12px;overflow-wrap:anywhere}
+/* Mobile index: same five columns, with touch-sized controls. */
+@media(max-width:720px), (pointer:coarse) and (max-width:950px){
+ :root{--row-height:56px;--header-height:44px;--bar-bottom:48px}
+ html{-webkit-text-size-adjust:100%}
+ .home-canvas{
+   min-height:calc(var(--bar-bottom) + var(--archive-height) + env(safe-area-inset-bottom,0px));
+   overflow:visible
+ }
+ .top-header{
+   position:fixed;top:0;height:var(--bar-bottom);border-top:4px solid black;
+   grid-template-columns:1fr auto;font-size:clamp(14px,4vw,20px)
+ }
+ .header-nav{grid-template-columns:auto auto;gap:1vw}
+ .header-brand,.header-item{height:44px;padding:0 6px}
+ .archive{top:var(--bar-bottom);grid-template-columns:1fr 19.5% 21% 19.5% max(44px,12%)}
+ .cell{
+   font-size:clamp(11px,2.4vw,12px);line-height:14px;letter-spacing:-.03em;
+   padding:7px 3px;overflow-wrap:anywhere;align-items:flex-start
+ }
+ .column[data-field=name] .cell{padding-left:6px;align-items:flex-start}
+ .archive .column .is-header{align-items:center}
  .sort-arrow{margin-left:2px}
+ .info-panel{
+   top:var(--bar-bottom);height:calc(100% - var(--bar-bottom));
+   padding:6px 6px max(6px,env(safe-area-inset-bottom,0px));
+   font-size:17px;line-height:23px
+ }
+ #contact a{display:flex;align-items:center;min-height:44px;padding-right:12px}
+ .top-header button,.cell,#contact a{-webkit-tap-highlight-color:transparent}
+ .header-item:active,.header-brand:active,#contact a:active{color:#00ff15}
+ .cell:active{color:#00ff15;background:#fff}
 }
-
+@media(max-width:374px){
+ :root{--row-height:70px}
+ .archive{grid-template-columns:1fr 19% 19% 18% 44px}
+}
 .top-header button:focus-visible,#contact a:focus-visible{outline:1px solid currentColor;outline-offset:-1px}
