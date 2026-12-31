@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css?v=10.8">
+<link rel="stylesheet" href="about-scene.css?v=17">
 </head>
 <body>
 <div id="home-viewport" class="home-viewport">
@@ -25,7 +26,10 @@
   </main>
  </div>
 </div>
-<button id="intro" class="info-panel" type="button" hidden><span>Hi,I am a designer based in Berlin with a focus on multimedia and interactive design.<br>Right now I am working freelance and studying Information design in University of Arts Berlin.<br><br>Click to check my portfolio.</span></button>
+<button id="intro" class="info-panel" type="button" hidden><span>Hi,I am a designer based in Berlin with a focus on multimedia and interactive design.<br>Right now I am working freelance and studying Information design in University of Arts Berlin.<br><br>Click to check my portfolio.</span>
+ <canvas id="about-scene" width="1200" height="992" aria-hidden="true"></canvas>
+</button>
+<video id="scene-source" hidden muted playsinline loop preload="none" src="assets/scene-v17.mp4"></video>
 <section id="contact" class="info-panel" aria-label="Contact" hidden>
  <a href="https://www.instagram.com/sasha.bichuk/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
  <a href="mailto:bichuk.oleksandr@gmail.com">MAIL</a>
@@ -34,5 +38,6 @@
 <div id="cursor-preview" class="cursor-preview" aria-hidden="true"><img id="cursor-preview-image" src="" alt=""></div>
 <script src="projects-data.js?v=9.5"></script>
 <script src="home.js?v=10.7"></script>
+<script src="about-scene.js?v=17"></script>
 </body>
 </html>

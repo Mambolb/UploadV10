@@ -1,0 +1,15 @@
+/* Figma 411:1397. The source has 384px of transparent padding removed on
+   the left and 64px above. Keep its visual centre at x=813.5 on 1440. */
+#intro:not([hidden]){flex-direction:column}
+#intro span{flex:none}
+#about-scene{
+ display:block;pointer-events:none;flex:0 1 auto;min-height:0;
+ width:69.922vw;aspect-ratio:1200/992;height:auto;
+ margin:-15px 0 0 22.375vw;
+ object-fit:contain;object-position:center top;
+ background:url("assets/scene-v17.webp") center top/contain no-repeat;
+}
+#about-scene.playing{background:none}
+@media(max-width:1100px){
+ #about-scene{margin:8px 0 0;width:100%}
+}
